@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            padding: 40px 0;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #555;
+            cursor: pointer;
+        }
+
+        .description {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="password"],
+        input[type="date"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box; /* Đảm bảo padding không làm tràn width */
+        }
+
+        /* Avatar Styling */
+        .avatar-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .avatar-placeholder {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: #eee;
+            border: 2px dashed #bbb;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .avatar-placeholder:hover {
+            border-color: #3f5cc8;
+            opacity: 0.8;
+        }
+
+        #avatar-input {
+            display: none; /* Ẩn input file thực tế */
+        }
+
+        /* Checkbox & Radio Styling */
+        .checkbox-group, .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .inline-label {
+            display: flex;
+            align-items: center;
+            font-weight: normal;
+            gap: 10px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background-color: #3f5cc8;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: #334aa3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Register</h1>
+
+    <form action="#" method="POST" autocomplete="off">
+        
+   
+      
+
+        <!-- Display Name -->
+        <div class="form-group">
+            <label for="display-name">Display Name</label>
+        <div class="description">Click the circle to upload your photo</div>
+            <input type="text" id="display-name" name="display_name" spellcheck="false" placeholder="e.g. JohnDoe">
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+            <label for="email">Email</label>
+        
+            <input type="email" id="email" name="email" spellcheck="false" placeholder="example@mail.com">
+        </div>
+
+        <!-- Phone Number -->
+        <div class="form-group">
+            <label for="phone">Phone Number</label>
+           
+            <input type="tel" id="phone" name="phone" spellcheck="false" placeholder="0901234567">
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="••••••••">
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="form-group">
+            <label for="confirm-password">Confirm Password</label>
+            <input type="password" id="confirm-password" name="confirm_password" placeholder="••••••••">
+        </div>
+
+        <!-- Gender -->
+        <div class="form-group">
+            <label>Gender</label>
+            <div class="radio-group">
+                <label class="inline-label"><input type="radio" name="gender" value="male"> Male</label>
+                <label class="inline-label"><input type="radio" name="gender" value="female"> Female</label>
+                <label class="inline-label"><input type="radio" name="gender" value="other"> Other</label>
+            </div>
+        </div>
+
+        <!-- Date of Birth -->
+        <div class="form-group">
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob" name="dob">
+        </div>
+
+        <!-- Address -->
+        <div class="form-group">
+            <label for="address">Address</label>
+            <input type="text" id="address" name="address" spellcheck="false" placeholder="City, District...">
+        </div>
+
+ <div class="avatar-container">
+            <label for="avatar-input">Profile Picture (Avatar)</label>
+            <div class="description">Click the circle to upload your photo</div>
+            <label for="avatar-input" class="avatar-placeholder" id="avatar-preview">
+             
+            </label>
+            <input type="file" id="avatar-input" name="avatar" accept="'https://via.placeholder.com/120?text=Upload'">
+        </div>
+        <!-- Communication Preferences -->
+        <div class="form-group">
+            <label>Communication Preferences</label>
+            <div class="checkbox-group">
+                <label class="inline-label" for="news">
+                    <input type="checkbox" id="news" name="pref" value="newsletter"> Subscribe to Newsletter
+                </label>
+                <label class="inline-label" for="promo">
+                    <input type="checkbox" id="promo" name="pref" value="promotional"> Receive Promotional Emails
+                </label>
+                <label class="inline-label" for="updates">
+                    <input type="checkbox" id="updates" name="pref" value="updates"> Get Product Updates
+                </label>
+            </div>
+        </div>
+
+        <button type="submit" class="btn-submit">Register Now</button>
+    </form>
+</div>
+
+
+
+</body>
+</html>
